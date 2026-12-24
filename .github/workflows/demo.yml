@@ -1,0 +1,31 @@
+name: Record the demo
+
+# Runs only when the demo itself changes.
+on:
+  push:
+    paths:
+      - "packaging/demo/**"
+      - ".github/workflows/demo.yml"
+      - "**/DemoDriver.java"
+
+jobs:
+  record:
+    runs-on: windows-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "25"
+      - name: Install the recorder and the database viewer
+        run: choco install -y --no-progress ffmpeg sqlitebrowser
+      - name: Build the installer
+        run: packaging\build-installer.ps1
+      - name: Record
+        run: packaging\demo\record.ps1
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: demo
+          path: demo-out

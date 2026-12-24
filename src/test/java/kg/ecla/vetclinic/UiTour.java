@@ -149,7 +149,7 @@ public final class UiTour {
         shot("16-login-locked");
     }
 
-    private static void owner(String name, String phone, String address) throws Exception {
+    static void owner(String name, String phone, String address) throws Exception {
         click("Add owner");
         type("#nameField", name);
         type("#phoneField", phone);
@@ -157,7 +157,7 @@ public final class UiTour {
         click("Save");
     }
 
-    private static void pet(String owner, String name, String species, String breed, String born)
+    static void pet(String owner, String name, String species, String breed, String born)
             throws Exception {
         click("Add pet");
         choose("#ownerBox", owner);
@@ -168,7 +168,7 @@ public final class UiTour {
         click("Save");
     }
 
-    private static void visit(String pet, java.time.LocalDate date, String status, String reason,
+    static void visit(String pet, java.time.LocalDate date, String status, String reason,
                               String diagnosis, String treatment, String cost) throws Exception {
         click("Add visit");
         choose("#petBox", pet);
@@ -192,31 +192,31 @@ public final class UiTour {
 
     // ---- helpers: everything touches the window on the JavaFX thread ----
 
-    private static List<Node> nodes(String selector) {
+    static List<Node> nodes(String selector) {
         List<Window> windows = Window.getWindows();
         return windows.isEmpty() ? List.of()
                 : windows.getLast().getScene().getRoot().lookupAll(selector).stream()
                         .filter(node -> node.isVisible()).toList();
     }
 
-    private static List<ButtonBase> buttons() {
+    static List<ButtonBase> buttons() {
         return Stream.concat(nodes(".button").stream(), nodes(".toggle-button").stream())
                 .map(ButtonBase.class::cast).toList();
     }
 
-    private static Node find(String selector) {
+    static Node find(String selector) {
         return nodes(selector).getFirst();
     }
 
-    private static boolean exists(String selector) {
+    static boolean exists(String selector) {
         return !nodes(selector).isEmpty();
     }
 
-    private static boolean labelHas(String selector, String text) {
+    static boolean labelHas(String selector, String text) {
         return exists(selector) && ((javafx.scene.control.Label) find(selector)).getText().contains(text);
     }
 
-    private static void click(String text) throws Exception {
+    static void click(String text) throws Exception {
         waitFor(() -> buttons().stream()
                 .anyMatch(node -> node.getText().equals(text) && !node.isDisabled()));
         // runLater without waiting: a click that opens a dialog does not return until it is closed.
@@ -225,7 +225,7 @@ public final class UiTour {
         pause(250);
     }
 
-    private static void type(String selector, String text) throws Exception {
+    static void type(String selector, String text) throws Exception {
         onFx(() -> {
             ((TextInputControl) find(selector)).setText(text);
             return null;
@@ -233,7 +233,7 @@ public final class UiTour {
     }
 
     @SuppressWarnings("unchecked")
-    private static void choose(String selector, String start) throws Exception {
+    static void choose(String selector, String start) throws Exception {
         onFx(() -> {
             var box = (javafx.scene.control.ComboBox<Object>) (ComboBoxBase<?>) find(selector);
             box.setValue(box.getItems().stream()
@@ -242,22 +242,22 @@ public final class UiTour {
         });
     }
 
-    private static void select(int row) throws Exception {
+    static void select(int row) throws Exception {
         onFx(() -> {
             ((TableView<?>) find(".table-view")).getSelectionModel().select(row);
             return null;
         });
     }
 
-    private static void rows(int expected) throws Exception {
+    static void rows(int expected) throws Exception {
         waitFor(() -> ((TableView<?>) find(".table-view")).getItems().size() == expected);
     }
 
-    private static void expect(String text, String selector) throws Exception {
+    static void expect(String text, String selector) throws Exception {
         waitFor(() -> labelHas(selector, text));
     }
 
-    private static void waitFor(BooleanSupplier condition) throws Exception {
+    static void waitFor(BooleanSupplier condition) throws Exception {
         for (int i = 0; i < 100; i++) {
             if (onFx(condition::getAsBoolean)) {
                 return;
@@ -268,7 +268,7 @@ public final class UiTour {
         throw new AssertionError("Timed out");
     }
 
-    private static <T> T onFx(Callable<T> action) throws Exception {
+    static <T> T onFx(Callable<T> action) throws Exception {
         CompletableFuture<T> result = new CompletableFuture<>();
         try {
             Platform.runLater(() -> {
@@ -285,7 +285,7 @@ public final class UiTour {
         return result.get();
     }
 
-    private static void shot(String name) throws Exception {
+    static void shot(String name) throws Exception {
         pause(500);
         Path request = SHOTS.resolve(name + ".request");
         Files.createFile(request);
@@ -294,7 +294,7 @@ public final class UiTour {
         }
     }
 
-    private static void pause(int millis) throws InterruptedException {
+    static void pause(int millis) throws InterruptedException {
         new CountDownLatch(1).await(millis, java.util.concurrent.TimeUnit.MILLISECONDS);
     }
 }
