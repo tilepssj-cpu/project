@@ -8,6 +8,9 @@ on:
       - ".github/workflows/demo.yml"
       - "**/DemoDriver.java"
 
+permissions:
+  contents: write
+
 jobs:
   record:
     runs-on: windows-latest
@@ -24,8 +27,10 @@ jobs:
         run: packaging\build-installer.ps1
       - name: Record
         run: packaging\demo\record.ps1
-      - uses: actions/upload-artifact@v4
+      - name: Save the recording in a draft release
         if: always()
-        with:
-          name: demo
-          path: demo-out
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          $files = Get-ChildItem demo-out, dist -File | ForEach-Object FullName
+          gh release create "demo-${{ github.run_number }}" --draft --title "Demo recording" --notes "Raw material for the screencast" $files
