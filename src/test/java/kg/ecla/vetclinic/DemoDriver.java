@@ -62,7 +62,7 @@ public final class DemoDriver {
             ((Stage) Window.getWindows().getFirst()).setMaximized(true);
             return null;
         });
-        pause(1500);
+        pause(3000);
         account();
         ownersAndPets();
         visits();

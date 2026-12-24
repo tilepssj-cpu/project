@@ -3,6 +3,7 @@ name: Record the demo
 # Runs only when the demo itself changes.
 on:
   push:
+    branches-ignore: [main]
     paths:
       - "packaging/demo/**"
       - ".github/workflows/demo.yml"

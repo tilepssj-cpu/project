@@ -42,7 +42,6 @@ public static class Native {
         keybd_event(0x5B, 0, 0, 0); keybd_event((byte) k, 0, 0, 0);
         keybd_event((byte) k, 0, 2, 0); keybd_event(0x5B, 0, 2, 0);
     }
-    public static void Start() { keybd_event(0x5B, 0, 0, 0); keybd_event(0x5B, 0, 2, 0); }
 }
 "@
 
@@ -64,6 +63,10 @@ Remove-Item "$env:PUBLIC\Desktop\*.lnk", "$env:USERPROFILE\Desktop\*" -Force -Er
 
 $start = New-Object System.Diagnostics.ProcessStartInfo "ffmpeg", `
     "-y -f gdigrab -framerate 25 -i desktop -c:v libx264 -preset ultrafast -crf 16 -pix_fmt yuv420p `"$out\screen.mkv`""
+# The log keeps the exact start time of the recording, which the editing needs.
+Set-Location $out
+$start.EnvironmentVariables["FFREPORT"] = "file=ffmpeg.log:level=32"
+$start.WorkingDirectory = $out
 $start.RedirectStandardInput = $true
 $start.UseShellExecute = $false
 $ffmpeg = [System.Diagnostics.Process]::Start($start)
@@ -87,11 +90,12 @@ try {
     Keys "{ENTER}" 2500
     Mark "2.3"
     Start-Sleep 3
-    [Native]::Start()
-    Start-Sleep 2
-    Keys "VetClinic" 5000
-    Keys "{ESC}" 1500
+    # The Start menu search is empty on a new machine, so its folder is shown instead.
+    explorer "$env:ProgramData\Microsoft\Windows\Start Menu\Programs\Vet Clinic"
+    Start-Sleep 6
     Mark "cut"
+    [Native]::Win('D')
+    Start-Sleep 1
     if (-not (Test-Path "$program\VetClinic.exe")) { throw "The app is not installed" }
 
     # The installed app starts with the demo driver on top. The program itself is not changed.
