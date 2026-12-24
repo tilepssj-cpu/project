@@ -9,7 +9,7 @@ Author: **Zhanyshbekov Tillebaldy**
 
 - **Download:** [VetClinic-1.0.0.exe](https://github.com/tilepssj-cpu/project/releases/tag/v1.0.0) for Windows 10 and 11, no Java needed
 - **User guide:** [docs/user-guide.pdf](docs/user-guide.pdf)
-- **Screencast:** the link will be added here
+- **Screencast** (about 8 minutes, in Russian): https://youtu.be/aH3CdBNOcfo
 - **AI use log:** [AI_LOG.md](AI_LOG.md)
 
 ## Features
