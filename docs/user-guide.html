@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<meta charset="utf-8">
+<title>Vet Clinic: User Guide</title>
+<style>
+@page { size: A4; margin: 18mm 18mm 20mm; @bottom-center { content: counter(page); font: 9pt Inter, sans-serif; color: #5f7673; } }
+body { font: 11pt/1.5 Inter, "Segoe UI", sans-serif; color: #16302d; margin: 0; }
+h1 { font-size: 30pt; margin: 0; }
+h2 { font-size: 18pt; color: #0f766e; margin: 0 0 8px; break-after: avoid; }
+h3 { font-size: 12.5pt; margin: 14px 0 4px; break-after: avoid; }
+p { margin: 0 0 8px; } ol, ul { margin: 0 0 10px; padding-left: 20px; } li { margin-bottom: 3px; }
+section { break-before: page; }
+figure { margin: 10px 0 14px; break-inside: avoid; }
+img { width: 100%; border: 1px solid #dbe5e3; border-radius: 6px; display: block; }
+figcaption { font-size: 9.5pt; color: #5f7673; margin-top: 4px; }
+.small img { width: 66%; } .form img { width: 43%; } .page img { width: 84%; }
+.note { background: #e1f3f0; border-radius: 8px; padding: 9px 12px; margin: 10px 0; break-inside: avoid; }
+.warn { background: #fdeceb; }
+.cover { padding-top: 24mm; } .cover .logo { width: 88px; border: 0; margin-bottom: 14px; }
+.cover p { font-size: 13pt; } .toc { margin-top: 14mm; font-size: 12pt; }
+table { border-collapse: collapse; width: 100%; } td, th { text-align: left; vertical-align: top; padding: 7px 8px; border-bottom: 1px solid #dbe5e3; }
+tr { break-inside: avoid; }
+</style>
+<div class="cover">
+  <img class="logo" src="../src/main/resources/kg/ecla/vetclinic/icon.png" alt="">
+  <h1>Vet Clinic</h1>
+  <p>User guide, version 1.0.0</p>
+  <p>Vet Clinic is a Windows app for the reception desk of a small animal clinic. It keeps owners, their pets and every visit to the vet. All data stays on your computer, and private fields are encrypted.</p>
+  <ol class="toc">
+    <li>Install and uninstall</li><li>Create an account and log in</li><li>Owners</li><li>Pets</li><li>Visits</li><li>Dashboard and report</li><li>Backup and restore</li><li>If you forget the password</li><li>Common problems</li>
+  </ol>
+  <p style="margin-top:14mm;font-size:10pt;color:#5f7673">Author: Zhanyshbekov Tillebaldy</p>
+</div>
+
+<section>
+<h2>1. Install and uninstall</h2>
+<p>You need Windows 10 or 11. You do not need Java or any other program.</p>
+<h3>Install</h3>
+<ol>
+  <li>Download <b>VetClinic-1.0.0.exe</b> from <a href="https://github.com/tilepssj-cpu/project/releases/tag/v1.0.0">github.com/tilepssj-cpu/project/releases</a>.</li>
+  <li>Open the file. Windows may show a blue window, "Windows protected your PC", because the app is not signed. Click <b>More info</b>, then <b>Run anyway</b>.</li>
+  <li>Click <b>Next</b>, choose a folder or keep the suggested one, click <b>Next</b> and then <b>Install</b>. Windows asks for permission; click <b>Yes</b>.</li>
+  <li>Click <b>Finish</b>. Start the app with the <b>VetClinic</b> shortcut on the desktop or in the Start menu.</li>
+</ol>
+<figure class="small form"><img src="images/installer.png" alt="Installer window"><figcaption>The installer lets you choose the folder.</figcaption></figure>
+<h3>Uninstall</h3>
+<p>Open <b>Settings → Apps → Installed apps</b>, find <b>VetClinic</b> and choose <b>Uninstall</b>.</p>
+<div class="note">Your records are not deleted with the app. They stay in the folder <b>C:\Users\&lt;your name&gt;\.vetclinic</b>. If you install the app again, the records are there. To remove them for good, delete this folder yourself.</div>
+</section>
+
+<section>
+<h2>2. Create an account and log in</h2>
+<h3>First start</h3>
+<p>The first time, the app asks you to create an account. Choose a username and a password of at least 8 characters, type the password again and click <b>Create account</b>.</p>
+<figure class="small"><img src="images/setup.png" alt="Create your account screen"><figcaption>A short password is not accepted.</figcaption></figure>
+<div class="note warn"><b>Write the password down and keep it in a safe place.</b> It opens the encrypted data. Nobody can recover it for you.</div>
+<h3>Log in and log out</h3>
+<p>Type your username and password and click <b>Log in</b>. Capital and small letters are different, in the username too. To leave, click <b>Log out</b> at the bottom of the menu.</p>
+<figure class="small"><img src="images/login.png" alt="Login screen after five mistakes"><figcaption>After 5 mistakes in a row, login is closed for 30 seconds.</figcaption></figure>
+</section>
+
+<section>
+<h2>3. Owners</h2>
+<p>An owner is a client of the clinic. Start here: a pet always needs an owner.</p>
+<figure class="page"><img src="images/owners.png" alt="Owners page"></figure>
+<ul>
+  <li><b>Add:</b> click <b>Add owner</b>, fill in the form and click <b>Save</b>. Fields with a star are required.</li>
+  <li><b>Edit:</b> choose a line and click <b>Edit</b>, or double-click the line.</li>
+  <li><b>Search:</b> type a part of the name or phone number. The list changes as you type.</li>
+  <li><b>Delete:</b> choose a line, click <b>Delete</b> and confirm.</li>
+</ul>
+<figure class="small form"><img src="images/owner-error.png" alt="Owner form with a message"><figcaption>If something is wrong, the form says what to correct. Nothing is saved until it is right.</figcaption></figure>
+<div class="note warn">Deleting an owner also deletes all pets and visits of this owner. The app shows how many before you confirm.</div>
+</section>
+
+<section>
+<h2>4. Pets</h2>
+<p>Click <b>Add pet</b>, choose the owner and the species, and type the name. Breed and birth date are optional. Dates look like <b>2024-05-31</b>: year, month, day. You can also click the calendar button.</p>
+<figure><img src="images/pets.png" alt="Pets page"></figure>
+<p>The search looks at the pet's name, the breed and the owner's name. Edit and delete work in the same way as for owners. Deleting a pet also deletes its visits.</p>
+</section>
+
+<section>
+<h2>5. Visits</h2>
+<p>This page shows every visit with the pet, the owner, the diagnosis, the cost and the status.</p>
+<figure class="page"><img src="images/visits.png" alt="Visits page"></figure>
+<h3>Add or edit a visit</h3>
+<ul>
+  <li><b>Planned:</b> the visit is in the future. The diagnosis can be empty.</li>
+  <li><b>Done:</b> the visit is finished. The diagnosis is required, and the date cannot be in the future.</li>
+  <li><b>Cancelled:</b> the client did not come.</li>
+</ul>
+<p>The cost is a whole number of som, without spaces.</p>
+<figure class="small form"><img src="images/visit-form.png" alt="Visit form"></figure>
+<h3>Filters</h3>
+<p>Above the table you can search by pet, owner or reason, choose a status, and set the first and last day. <b>Reset</b> shows all visits again.</p>
+</section>
+
+<section>
+<h2>6. Dashboard and report</h2>
+<p>The <b>Dashboard</b> opens after login. It shows the number of owners and pets, the visits today, the income this month, and the visits planned for the next 7 days.</p>
+<figure class="small"><img src="images/dashboard.png" alt="Dashboard"></figure>
+<p>The <b>Report</b> shows the income and the average cost for every species. It counts only visits with the status Done. Choose the first and last day at the top. An empty date means no limit.</p>
+<figure><img src="images/report.png" alt="Report page"></figure>
+</section>
+
+<section>
+<h2>7. Backup and restore</h2>
+<p>A backup is one file with all your records. Make one every week and keep it on a USB stick or another disk. Private fields stay encrypted in this file.</p>
+<figure class="small"><img src="images/backup.png" alt="Backup page"></figure>
+<h3>Save a backup</h3>
+<ol><li>Open <b>Backup</b> and click <b>Save backup...</b></li><li>Choose the folder and click <b>Save</b>. The app shows where the file is.</li></ol>
+<h3>Restore a backup</h3>
+<ol><li>Click <b>Restore backup...</b> and choose the file.</li><li>Confirm. <b>All current data is replaced</b> with the data from the file.</li><li>The app goes back to the login screen. Use the username and password that you had when the backup was made.</li></ol>
+<h3>Move to another computer</h3>
+<p>Install the app there, create any account, and restore your backup. The temporary account disappears, and your old one works again.</p>
+<h2 style="margin-top:22px">8. If you forget the password</h2>
+<div class="note warn"><b>The data cannot be recovered without the password.</b> The app does not keep the password, and there is no other key. A backup does not help either, because it needs the same password. Backups protect you from losing the computer, not the password.</div>
+<p>To start again with an empty app, close it, rename the folder <b>C:\Users\&lt;your name&gt;\.vetclinic</b> and open the app. It asks for a new account. If you remember the password later, put the old folder back.</p>
+</section>
+
+<section>
+<h2>9. Common problems</h2>
+<table>
+<tr><th style="width:36%">What you see</th><th>What to do</th></tr>
+<tr><td>"Windows protected your PC" during installation</td><td>Click <b>More info</b>, then <b>Run anyway</b>. The app is a student project and has no paid certificate.</td></tr>
+<tr><td>"Invalid username or password"</td><td>Check Caps Lock and the keyboard language. The message does not say which of the two is wrong.</td></tr>
+<tr><td>"Too many attempts"</td><td>Wait until the countdown ends. Closing the app does not make it shorter.</td></tr>
+<tr><td>"No owners yet" or "No pets yet"</td><td>Add an owner first, then the pet, then the visit.</td></tr>
+<tr><td>"Phone must have 9 to 15 digits"</td><td>Use digits, spaces, brackets, a dash or a plus, for example +996 555 123 456.</td></tr>
+<tr><td>"A visit in the future cannot be Done yet"</td><td>Choose <b>Planned</b>, or correct the date.</td></tr>
+<tr><td>"This file is not a Vet Clinic backup"</td><td>Choose a file with the ending <b>.vetbackup</b>. Your current data was not changed.</td></tr>
+<tr><td>The visit is not in the report</td><td>Check that its status is <b>Done</b> and that its date is inside the period.</td></tr>
+<tr><td>The app does not start</td><td>Restart the computer. If it does not help, install the app again; your records stay in place.</td></tr>
+</table>
+</section>
+</html>
