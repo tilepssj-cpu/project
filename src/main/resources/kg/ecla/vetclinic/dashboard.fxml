@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+
+<VBox xmlns="http://javafx.com/javafx/25" xmlns:fx="http://javafx.com/fxml/1" styleClass="page">
+    <Label text="Dashboard" styleClass="page-title"/>
+    <HBox styleClass="cards">
+        <VBox styleClass="card" HBox.hgrow="ALWAYS" prefWidth="200">
+            <Label text="Owners" styleClass="muted"/>
+            <Label fx:id="ownersLabel" styleClass="number"/>
+        </VBox>
+        <VBox styleClass="card" HBox.hgrow="ALWAYS" prefWidth="200">
+            <Label text="Pets" styleClass="muted"/>
+            <Label fx:id="petsLabel" styleClass="number"/>
+        </VBox>
+        <VBox styleClass="card" HBox.hgrow="ALWAYS" prefWidth="200">
+            <Label text="Visits today" styleClass="muted"/>
+            <Label fx:id="todayLabel" styleClass="number"/>
+        </VBox>
+        <VBox styleClass="card" HBox.hgrow="ALWAYS" prefWidth="200">
+            <Label text="Income this month" styleClass="muted"/>
+            <Label fx:id="incomeLabel" styleClass="number"/>
+        </VBox>
+    </HBox>
+    <Label text="Planned for the next 7 days" styleClass="section-title"/>
+    <TableView fx:id="table" VBox.vgrow="ALWAYS">
+        <columnResizePolicy><TableView fx:constant="CONSTRAINED_RESIZE_POLICY_FLEX_LAST_COLUMN"/></columnResizePolicy>
+        <columns>
+            <TableColumn fx:id="dateColumn" text="Date" prefWidth="110"/>
+            <TableColumn fx:id="petColumn" text="Pet" prefWidth="150"/>
+            <TableColumn fx:id="ownerColumn" text="Owner" prefWidth="200"/>
+            <TableColumn fx:id="reasonColumn" text="Reason" prefWidth="300"/>
+        </columns>
+        <placeholder><Label text="No planned visits." styleClass="muted"/></placeholder>
+    </TableView>
+</VBox>
