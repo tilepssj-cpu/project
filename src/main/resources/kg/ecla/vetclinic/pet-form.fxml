@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.DatePicker?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.VBox?>
+
+<VBox xmlns="http://javafx.com/javafx/25" xmlns:fx="http://javafx.com/fxml/1" styleClass="form" prefWidth="420">
+    <VBox styleClass="field">
+        <Label text="Owner *"/>
+        <ComboBox fx:id="ownerBox" maxWidth="Infinity"/>
+    </VBox>
+    <VBox styleClass="field">
+        <Label text="Name *"/>
+        <TextField fx:id="nameField"/>
+    </VBox>
+    <VBox styleClass="field">
+        <Label text="Species *"/>
+        <ComboBox fx:id="speciesBox" maxWidth="Infinity"/>
+    </VBox>
+    <VBox styleClass="field">
+        <Label text="Breed"/>
+        <TextField fx:id="breedField"/>
+    </VBox>
+    <VBox styleClass="field">
+        <Label text="Birth date"/>
+        <DatePicker fx:id="birthDatePicker" maxWidth="Infinity"/>
+    </VBox>
+    <Label fx:id="errorLabel" styleClass="form-error" wrapText="true" visible="false" managed="false" maxWidth="Infinity"/>
+</VBox>
