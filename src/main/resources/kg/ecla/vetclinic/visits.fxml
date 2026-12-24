@@ -21,7 +21,7 @@
     </HBox>
     <HBox styleClass="toolbar">
         <TextField fx:id="searchField" promptText="Search by pet, owner or reason" HBox.hgrow="ALWAYS"/>
-        <ComboBox fx:id="statusBox" prefWidth="130"/>
+        <ComboBox fx:id="statusBox" promptText="Any status" prefWidth="130"/>
         <Label text="From"/>
         <DatePicker fx:id="fromPicker" prefWidth="155"/>
         <Label text="To"/>
