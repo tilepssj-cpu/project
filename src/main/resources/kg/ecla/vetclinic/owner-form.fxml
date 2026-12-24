@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.VBox?>
+
+<VBox xmlns="http://javafx.com/javafx/25" xmlns:fx="http://javafx.com/fxml/1" styleClass="form" prefWidth="420">
+    <VBox styleClass="field">
+        <Label text="Full name *"/>
+        <TextField fx:id="nameField"/>
+    </VBox>
+    <VBox styleClass="field">
+        <Label text="Phone *"/>
+        <TextField fx:id="phoneField" promptText="+996 555 123 456"/>
+    </VBox>
+    <VBox styleClass="field">
+        <Label text="Address"/>
+        <TextField fx:id="addressField"/>
+    </VBox>
+    <Label fx:id="errorLabel" styleClass="form-error" wrapText="true" visible="false" managed="false" maxWidth="Infinity"/>
+</VBox>
