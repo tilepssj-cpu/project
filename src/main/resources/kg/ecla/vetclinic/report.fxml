@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.chart.BarChart?>
+<?import javafx.scene.chart.CategoryAxis?>
+<?import javafx.scene.chart.NumberAxis?>
+<?import javafx.scene.control.DatePicker?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.VBox?>
+
+<VBox xmlns="http://javafx.com/javafx/25" xmlns:fx="http://javafx.com/fxml/1" styleClass="page">
+    <HBox styleClass="toolbar">
+        <Label text="Report" styleClass="page-title"/>
+        <Region HBox.hgrow="ALWAYS"/>
+        <Label text="From"/>
+        <DatePicker fx:id="fromPicker" prefWidth="155"/>
+        <Label text="To"/>
+        <DatePicker fx:id="toPicker" prefWidth="155"/>
+    </HBox>
+    <Label text="Finished visits only. Planned and cancelled visits are not counted." styleClass="muted"/>
+    <HBox styleClass="cards">
+        <VBox styleClass="card" HBox.hgrow="ALWAYS" prefWidth="200">
+            <Label text="Visits" styleClass="muted"/>
+            <Label fx:id="visitsLabel" styleClass="number"/>
+        </VBox>
+        <VBox styleClass="card" HBox.hgrow="ALWAYS" prefWidth="200">
+            <Label text="Income" styleClass="muted"/>
+            <Label fx:id="incomeLabel" styleClass="number"/>
+        </VBox>
+        <VBox styleClass="card" HBox.hgrow="ALWAYS" prefWidth="200">
+            <Label text="Average cost" styleClass="muted"/>
+            <Label fx:id="averageLabel" styleClass="number"/>
+        </VBox>
+    </HBox>
+    <HBox styleClass="cards" VBox.vgrow="ALWAYS">
+        <TableView fx:id="table" HBox.hgrow="ALWAYS" prefWidth="420">
+            <columnResizePolicy><TableView fx:constant="CONSTRAINED_RESIZE_POLICY_FLEX_LAST_COLUMN"/></columnResizePolicy>
+            <columns>
+                <TableColumn fx:id="speciesColumn" text="Species" prefWidth="100"/>
+                <TableColumn fx:id="visitsColumn" text="Visits" prefWidth="70"/>
+                <TableColumn fx:id="incomeColumn" text="Income" prefWidth="110"/>
+                <TableColumn fx:id="averageColumn" text="Average" prefWidth="110"/>
+            </columns>
+            <placeholder><Label text="No finished visits in this period." styleClass="muted"/></placeholder>
+        </TableView>
+        <BarChart fx:id="chart" title="Income by species, som" legendVisible="false" animated="false" HBox.hgrow="ALWAYS" prefWidth="420" styleClass="card">
+            <xAxis><CategoryAxis/></xAxis>
+            <yAxis><NumberAxis/></yAxis>
+        </BarChart>
+    </HBox>
+</VBox>
