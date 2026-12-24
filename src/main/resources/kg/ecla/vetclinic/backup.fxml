@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.layout.VBox?>
+
+<VBox xmlns="http://javafx.com/javafx/25" xmlns:fx="http://javafx.com/fxml/1" styleClass="page">
+    <Label text="Backup" styleClass="page-title"/>
+    <VBox styleClass="card">
+        <Label text="Save a copy" styleClass="section-title"/>
+        <Label wrapText="true" text="Saves all records to a file you choose. Private fields stay encrypted in the copy. Keep it on another disk or USB stick."/>
+        <Button fx:id="backupButton" text="Save backup..." onAction="#backup" styleClass="primary"/>
+    </VBox>
+    <VBox styleClass="card">
+        <Label text="Restore from a copy" styleClass="section-title"/>
+        <Label wrapText="true" text="Replaces everything in the app with the data from a backup file. Then you log in with the password that was used when the backup was made."/>
+        <Button text="Restore backup..." onAction="#restore" styleClass="danger-outline"/>
+    </VBox>
+    <Label styleClass="muted" wrapText="true" text="A backup protects you if the computer breaks. It does not help with a forgotten password: without the password the private fields cannot be read."/>
+</VBox>
