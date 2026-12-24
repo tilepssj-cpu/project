@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.DatePicker?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TextArea?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+
+<VBox xmlns="http://javafx.com/javafx/25" xmlns:fx="http://javafx.com/fxml/1" styleClass="form" prefWidth="480">
+    <VBox styleClass="field">
+        <Label text="Pet *"/>
+        <ComboBox fx:id="petBox" maxWidth="Infinity"/>
+    </VBox>
+    <HBox spacing="12">
+        <VBox styleClass="field" HBox.hgrow="ALWAYS" prefWidth="150">
+            <Label text="Date *"/>
+            <DatePicker fx:id="datePicker" maxWidth="Infinity"/>
+        </VBox>
+        <VBox styleClass="field" HBox.hgrow="ALWAYS" prefWidth="150">
+            <Label text="Status *"/>
+            <ComboBox fx:id="statusBox" maxWidth="Infinity"/>
+        </VBox>
+        <VBox styleClass="field" HBox.hgrow="ALWAYS" prefWidth="150">
+            <Label text="Cost, som *"/>
+            <TextField fx:id="costField"/>
+        </VBox>
+    </HBox>
+    <VBox styleClass="field">
+        <Label text="Reason *"/>
+        <TextField fx:id="reasonField"/>
+    </VBox>
+    <VBox styleClass="field">
+        <Label text="Diagnosis (required when Done)"/>
+        <TextArea fx:id="diagnosisArea" prefRowCount="2" wrapText="true"/>
+    </VBox>
+    <VBox styleClass="field">
+        <Label text="Treatment"/>
+        <TextArea fx:id="treatmentArea" prefRowCount="2" wrapText="true"/>
+    </VBox>
+    <Label fx:id="errorLabel" styleClass="form-error" wrapText="true" visible="false" managed="false" maxWidth="Infinity"/>
+</VBox>
